@@ -20,161 +20,233 @@
 .admin-actions{display:flex;gap:7px;flex-shrink:0}.mini-btn{border:1px solid var(--line);background:transparent;color:var(--text);padding:8px 10px;font-size:10px;cursor:pointer}.mini-btn:hover{border-color:var(--accent)}.mini-btn.delete{color:#e2a18f}
 @media(max-width:800px){.hero{grid-template-columns:1fr;padding:65px 0}.hero-art{min-height:280px}.grid{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr;gap:25px}.nav{gap:14px;font-size:10px}}
 @media(max-width:540px){.wrap{width:min(100% - 30px,1180px)}.topbar{height:auto;padding:18px 0;align-items:flex-start}.nav{gap:10px;flex-wrap:wrap;justify-content:flex-end;max-width:190px}.nav a{font-size:9px}.hero{padding:55px 0}.grid{grid-template-columns:1fr}.thumb{height:230px}.section-head{display:block}.section-intro{margin-top:15px}.footer{display:block;line-height:2}}
+.thumb .placeholder+img{display:none}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);padding:22px;width:min(1100px,96vw);max-height:94vh}
+dialog::backdrop{background:#000d}
+#big{display:block;width:100%;max-height:64vh;object-fit:contain}
+dialog h3{font:28px var(--serif);font-weight:400;margin:14px 0 4px}
+.viewer-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+[data-k=heroTitle],[data-k=heroText],[data-k=aboutTitle],[data-k=aboutText],[data-k=contactHeading]{white-space:pre-line}
+#adminBtn{position:fixed;right:18px;bottom:18px;z-index:5}
+#admin{width:min(600px,96vw)}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header class="wrap topbar">
-  <a class="brand" href="#">HOANG<small>INTERIOR DESIGN PORTFOLIO</small></a>
+  <a class="brand" href="#"><span data-k="brand">HOANG</span><small data-k="subtitle">INTERIOR DESIGN PORTFOLIO</small></a>
   <nav class="nav"><a href="#projects">Dự án</a><a href="#about">Giới thiệu</a><a href="#contact">Liên hệ</a></nav>
 </header>
 <main>
 <section class="wrap hero">
   <div>
-    <div class="eyebrow">Interior designer · Hanoi, Vietnam</div>
-    <h1>Không gian<br>kể <em>câu chuyện</em><br>của riêng bạn.</h1>
-    <p>Portfolio tổng hợp các dự án thiết kế nội thất, ý tưởng không gian và quá trình sáng tạo. Mỗi công trình là sự kết hợp giữa công năng, thẩm mỹ và dấu ấn cá nhân.</p>
+    <div class="eyebrow" data-k="eyebrow">Interior designer · Hanoi, Vietnam</div>
+    <h1 data-k="heroTitle">Không gian<br>kể <em>câu chuyện</em><br>của riêng bạn.</h1>
+    <p data-k="heroText">Portfolio tổng hợp các dự án thiết kế nội thất, ý tưởng không gian và quá trình sáng tạo. Mỗi công trình là sự kết hợp giữa công năng, thẩm mỹ và dấu ấn cá nhân.</p>
     <div class="hero-actions"><a class="btn" href="#projects">Khám phá dự án</a><a class="btn outline" href="#contact">Liên hệ hợp tác</a></div>
   </div>
   <div class="hero-art"><div class="art-caption">Form · Material · Light</div></div>
 </section>
 <section class="wrap section" id="projects">
   <div class="section-head"><div><div class="eyebrow">Selected works</div><h2>Dự án thiết kế</h2></div><p class="section-intro">Một số sản phẩm và đồ án tiêu biểu. Chọn từng dự án để xem thông tin chi tiết.</p></div>
-  <div class="filters" id="filters">
-    <button class="filter active" data-filter="all">Tất cả</button><button class="filter" data-filter="Residential">Nhà ở</button><button class="filter" data-filter="Commercial">Thương mại</button><button class="filter" data-filter="Exhibition">Trưng bày</button><button class="filter" data-filter="Concept">Ý tưởng</button>
-  </div>
+  <div class="filters" id="filters"></div>
+  <p class="section-intro" id="status">Đang tải dự án…</p>
   <div class="grid" id="projectGrid"></div>
 </section>
 <section class="wrap about" id="about">
-  <div><div class="eyebrow">A little about me</div><h2>Tư duy thiết kế<br>từ trải nghiệm.</h2></div>
-  <div><p>Tôi theo đuổi ngôn ngữ thiết kế cân bằng giữa công năng, vật liệu và cảm xúc. Quan tâm đến cách ánh sáng, tỷ lệ và chi tiết kiến trúc tạo nên trải nghiệm của người sử dụng. Phần nội dung này có thể chỉnh sửa để giới thiệu bản thân, định hướng thiết kế và kinh nghiệm làm việc.</p><div class="skills"><span>SPACE PLANNING</span><span>3D VISUALIZATION</span><span>CONCEPT DESIGN</span><span>TECHNICAL DRAWING</span><span>3DS MAX</span><span>SKETCHUP</span><span>AUTOCAD</span></div></div>
+  <div><div class="eyebrow">A little about me</div><h2 data-k="aboutTitle">Tư duy thiết kế<br>từ trải nghiệm.</h2></div>
+  <div><p data-k="aboutText">Tôi theo đuổi ngôn ngữ thiết kế cân bằng giữa công năng, vật liệu và cảm xúc. Quan tâm đến cách ánh sáng, tỷ lệ và chi tiết kiến trúc tạo nên trải nghiệm của người sử dụng.</p><div class="skills" data-k="skills"><span>SPACE PLANNING</span><span>3D VISUALIZATION</span><span>CONCEPT DESIGN</span><span>TECHNICAL DRAWING</span><span>3DS MAX</span><span>SKETCHUP</span><span>AUTOCAD</span></div></div>
 </section>
 <section class="contact" id="contact"><div class="eyebrow">Get in touch</div><h2 id="contactHeading">Cùng tạo nên một<br>không gian đáng nhớ.</h2><p id="contactTagline">Hợp tác dự án · Trao đổi công việc · Kết nối sáng tạo</p><p><a id="contactEmail" href="mailto:your.email@example.com">your.email@example.com</a> &nbsp;·&nbsp; <a id="contactSocial" href="#" target="_blank" rel="noopener">Behance / Instagram</a></p></section>
 </main>
-<footer class="wrap footer"><span>© 2026 HOANG — INTERIOR DESIGN</span><span>DESIGNED WITH INTENTION.</span></footer>
-<button class="admin" id="adminBtn">⚙ QUẢN TRỊ WEBSITE</button>
-<div class="modal-bg" id="adminBg"><div class="modal">
-  <h3>Quản trị Portfolio</h3>
-  <p style="color:#aaa197;font-size:12px;line-height:1.7;margin-top:-8px">Chỉnh sửa thông tin liên hệ và quản lý các dự án đang hiển thị.</p>
-  <form id="contactForm">
-    <div class="eyebrow" style="margin-top:22px">Thông tin liên hệ</div>
-    <label class="field">Tiêu đề liên hệ<textarea id="cHeading"></textarea></label>
-    <label class="field">Lời nhắn / mô tả<input id="cTagline"></label>
-    <label class="field">Email<input id="cEmail" type="email" placeholder="email@example.com"></label>
-    <label class="field">Liên kết Behance / Instagram<input id="cSocial" type="url" placeholder="https://..."></label>
-    <div class="modal-actions"><button class="btn" type="submit">Lưu thông tin liên hệ</button></div>
+<footer class="wrap footer"><span data-k="footer">© 2026 HOANG — INTERIOR DESIGN</span><span>DESIGNED WITH INTENTION.</span></footer>
+<dialog id="view">
+  <img id="big" alt="">
+  <h3 id="vTitle"></h3><div class="meta" id="vMeta"></div><p class="desc" id="vDesc"></p>
+  <div class="viewer-actions"><button class="btn outline" id="prev">← Ảnh trước</button><button class="btn outline" id="next">Ảnh sau →</button><button class="btn" id="close">Đóng</button></div>
+</dialog>
+<button class="btn" id="adminBtn" hidden>⚙ Quản trị</button>
+<dialog id="admin">
+  <h3>Quản trị website</h3>
+  <form id="loginForm">
+    <label class="field">Mã truy cập GitHub (token)<input id="token" type="password" autocomplete="off" required></label>
+    <p class="desc">Mã chỉ được gửi tới api.github.com và bị xóa khi bạn đóng tab.</p>
+    <div class="viewer-actions"><button type="button" class="btn outline" data-close>Đóng</button><button class="btn">Đăng nhập</button></div>
   </form>
-  <div class="eyebrow" style="margin-top:30px">Danh sách dự án</div>
-  <div id="adminProjectList" style="margin-top:12px"></div>
-  <div class="modal-actions"><button type="button" class="btn outline" id="closeAdmin">Đóng</button><button type="button" class="btn" id="newProjectBtn">＋ Thêm dự án</button></div>
-</div></div>
-<div class="modal-bg" id="projectBg"><div class="modal">
-  <h3 id="modalTitle">Thêm dự án mới</h3>
-  <form id="projectForm">
-    <label class="field">Tên dự án<input id="pTitle" required placeholder="Ví dụ: Căn hộ The Matrix One"></label>
-    <label class="field">Phân loại<select id="pCategory"><option value="Residential">Nhà ở</option><option value="Commercial">Thương mại</option><option value="Exhibition">Trưng bày</option><option value="Concept">Ý tưởng</option></select></label>
-    <label class="field">Mô tả ngắn<textarea id="pDesc" placeholder="Phong cách, diện tích, ý tưởng chủ đạo..."></textarea></label>
-    <label class="field">Ảnh dự án<input id="pImage" type="file" accept="image/*" multiple></label>
-    <div style="font-size:11px;color:#93887c;line-height:1.6">Chọn một hoặc nhiều ảnh. Nếu đang sửa dự án và không chọn ảnh mới, ảnh cũ sẽ được giữ nguyên. Dữ liệu lưu trong trình duyệt trên thiết bị này.</div>
-    <div class="modal-actions"><button type="button" class="btn outline" id="cancelProject">Huỷ</button><button class="btn" type="submit">Lưu dự án</button></div>
+  <form id="editForm" hidden>
+    <div id="fields"></div>
+    <div class="viewer-actions"><button type="button" class="btn outline" id="logout">Đăng xuất</button><button type="button" class="btn outline" data-close>Đóng</button><button class="btn" id="save">Lưu thay đổi</button></div>
   </form>
-</div></div>
+  <p class="desc" id="msg" role="status"></p>
+</dialog>
 <script>
-const starter = [
- {id:1,title:"Residential Interior",category:"Residential",desc:"Không gian sống hiện đại, chú trọng vật liệu tự nhiên và ánh sáng.",images:[]},
- {id:2,title:"Material Exhibition Space",category:"Exhibition",desc:"Không gian trưng bày vật liệu với ngôn ngữ tạo hình đương đại.",images:[]},
- {id:3,title:"Vietnamese-inspired Office",category:"Commercial",desc:"Ý tưởng nội thất kết hợp tinh thần văn hoá Việt và đường nét hiện đại.",images:[]}
+// Nếu sau này dùng tên miền riêng, điền "vhoang26/tên-kho" vào đây
+let REPO = "";
+const $ = id => document.getElementById(id);
+if (!REPO) {
+  const user = location.hostname.split(".")[0];
+  const first = location.pathname.split("/")[1];
+  REPO = user + "/" + (first && !first.includes(".html") ? first : location.hostname);
+}
+const BASE = ["Nhà ở", "Thương mại", "Trưng bày", "Ý tưởng"];
+let projects = [], filter = "", current = null, index = 0;
+const url = path => path.split("/").map(encodeURIComponent).join("/");
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+function render() {
+  const cats = [...new Set([...BASE, ...projects.map(p => p.category)])];
+  $("filters").replaceChildren(...["", ...cats].map(c => {
+    const b = el("button", "filter" + (c === filter ? " active" : ""), c || "Tất cả");
+    b.onclick = () => { filter = c; render(); };
+    return b;
+  }));
+  const shown = projects.filter(p => !filter || p.category === filter);
+  $("projectGrid").replaceChildren(...shown.map(p => {
+    const card = el("article", "project"), thumb = el("div", "thumb"), img = el("img"), info = el("div", "project-info");
+    card.tabIndex = 0;
+    img.src = url(p.images[0]); img.alt = p.title; img.loading = "lazy";
+    thumb.append(img);
+    info.append(el("div", "meta", p.category), el("h3", "", p.title), el("p", "desc", p.desc));
+    card.append(thumb, info);
+    card.onclick = () => open(p);
+    card.onkeydown = e => { if (e.key === "Enter") open(p); };
+    return card;
+  }));
+  if (!shown.length) $("projectGrid").append(el("div", "empty", "Chưa có dự án trong mục này."));
+}
+
+function show(i) {
+  const n = current.images.length;
+  index = (i + n) % n;
+  $("big").src = url(current.images[index]);
+  $("big").alt = current.title;
+  $("vMeta").textContent = current.category + " · Ảnh " + (index + 1) + "/" + n;
+}
+function open(p) {
+  current = p;
+  $("vTitle").textContent = p.title;
+  $("vDesc").textContent = p.desc;
+  $("prev").hidden = $("next").hidden = p.images.length < 2;
+  show(0);
+  $("view").showModal();
+}
+$("prev").onclick = () => show(index - 1);
+$("next").onclick = () => show(index + 1);
+$("close").onclick = () => $("view").close();
+$("view").onkeydown = e => { if (e.key === "ArrowLeft") show(index - 1); if (e.key === "ArrowRight") show(index + 1); };
+
+// Cấu trúc: images/Hạng mục/Tên dự án/ảnh.jpg (kèm mota.txt nếu muốn)
+async function load() {
+  const r = await fetch("https://api.github.com/repos/" + REPO + "/git/trees/main?recursive=1");
+  if (!r.ok) throw new Error(r.status);
+  const files = (await r.json()).tree.filter(f => f.type === "blob" && f.path.startsWith("images/"));
+  files.sort((a, b) => a.path.localeCompare(b.path, "vi", { numeric: true }));
+  const map = new Map(), notes = new Map();
+  for (const { path } of files) {
+    const parts = path.split("/").slice(1);
+    const file = parts.pop();
+    const category = (parts[0] || "Khác").normalize("NFC");
+    const name = parts.slice(1).join(" / ") || (/mota\.txt$/i.test(file) ? "" : file.replace(/\.[^.]+$/, ""));
+    const key = category + "|" + name;
+    if (/^mota\.txt$/i.test(file)) { notes.set(key, path); continue; }
+    if (!/\.(jpe?g|png|webp|gif)$/i.test(file)) continue;
+    if (!map.has(key)) map.set(key, { key, category, title: name.normalize("NFC"), desc: "", images: [] });
+    map.get(key).images.push(path);
+  }
+  projects = [...map.values()];
+  $("status").textContent = "";
+  render();
+  await Promise.all(projects.filter(p => notes.has(p.key)).map(async p => {
+    const t = await fetch(url(notes.get(p.key)));
+    if (t.ok) p.desc = (await t.text()).trim();
+  }));
+  render();
+}
+render();
+load().catch(e => { $("status").textContent = "Chưa đọc được danh sách ảnh (mã " + e.message + "). Hãy thử lại sau."; });
+
+// ===== THÔNG TIN TRANG & QUẢN TRỊ (lưu trong file site.json) =====
+const FIELDS = [
+  ["brand","Tên thương hiệu",1], ["subtitle","Dòng dưới tên",1], ["eyebrow","Chức danh · địa điểm",1],
+  ["heroTitle","Tiêu đề lớn (đặt *chữ* giữa hai dấu sao để in nghiêng)",3], ["heroText","Lời giới thiệu đầu trang",4],
+  ["aboutTitle","Tiêu đề phần Giới thiệu",2], ["aboutText","Nội dung Giới thiệu",6], ["skills","Kỹ năng (cách nhau bằng dấu phẩy)",2],
+  ["contactHeading","Tiêu đề Liên hệ",2], ["contactTagline","Mô tả Liên hệ",1],
+  ["email","Email",1], ["social","Link Behance / Instagram (https://…)",1], ["footer","Chân trang",1]
 ];
-let projects = JSON.parse(localStorage.getItem("hoangPortfolioProjects") || "null") || starter;
-let contact = JSON.parse(localStorage.getItem("hoangPortfolioContact") || "null") || {
- heading:"Cùng tạo nên một\\nkhông gian đáng nhớ.",
- tagline:"Hợp tác dự án · Trao đổi công việc · Kết nối sáng tạo",
- email:"your.email@example.com", social:""
+const node = k => document.querySelector('[data-k="' + k + '"]');
+const read = e => { const c = e.cloneNode(true); c.querySelectorAll("br").forEach(b => b.replaceWith("\n")); c.querySelectorAll("em").forEach(m => m.replaceWith("*" + m.textContent + "*")); return c.textContent; };
+const link = $("contactSocial"), mail = $("contactEmail");
+node("contactHeading") || $("contactHeading").setAttribute("data-k", "contactHeading");
+node("contactTagline") || $("contactTagline").setAttribute("data-k", "contactTagline");
+
+let info = {};
+FIELDS.forEach(([k]) => {
+  if (k === "email") info[k] = mail.textContent;
+  else if (k === "social") info[k] = "";
+  else if (k === "skills") info[k] = [...node(k).children].map(x => x.textContent).join(", ");
+  else info[k] = read(node(k)).trim();
+});
+
+function apply() {
+  FIELDS.forEach(([k]) => {
+    const v = String(info[k] ?? "");
+    if (k === "email") { mail.textContent = v; mail.href = "mailto:" + v; }
+    else if (k === "social") { const ok = v.startsWith("https://"); link.href = ok ? v : "#"; link.hidden = !ok; }
+    else if (k === "skills") node(k).replaceChildren(...v.split(",").map(x => x.trim()).filter(Boolean).map(x => el("span", "", x)));
+    else if (k === "heroTitle") node(k).replaceChildren(...v.split(/\*([^*]+)\*/).map((t, i) => i % 2 ? el("em", "", t) : document.createTextNode(t)));
+    else node(k).textContent = v;
+  });
+}
+apply();
+fetch("site.json", { cache: "no-store" }).then(r => r.ok ? r.json() : {}).then(d => { Object.assign(info, d); apply(); }).catch(() => {});
+
+async function api(path, options = {}) {
+  const r = await fetch("https://api.github.com/repos/" + REPO + path, {
+    ...options, cache: "no-store",
+    headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + sessionStorage.getItem("ghToken") }
+  });
+  if (!r.ok && r.status !== 404) throw new Error(r.status === 401 ? "Mã truy cập sai hoặc đã hết hạn." : r.status === 403 ? "Mã chưa có quyền ghi vào kho." : "GitHub báo lỗi " + r.status);
+  return r;
+}
+const fromB64 = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, "")), c => c.charCodeAt(0)));
+const toB64 = t => btoa(String.fromCharCode(...new TextEncoder().encode(t)));
+
+async function enter() {
+  $("msg").textContent = "Đang kiểm tra…";
+  try {
+    const repo = await api("");
+    if (!repo.ok || !(await repo.json()).permissions?.push) throw new Error("Mã này không có quyền với kho " + REPO);
+    const file = await api("/contents/site.json?ref=main");
+    if (file.ok) { Object.assign(info, JSON.parse(fromB64((await file.json()).content))); apply(); }
+    $("fields").replaceChildren(...FIELDS.map(([k, label, rows]) => {
+      const l = el("label", "field", label), input = el(rows > 1 ? "textarea" : "input");
+      input.name = k; input.value = info[k]; if (rows > 1) input.rows = rows;
+      l.append(input); return l;
+    }));
+    $("loginForm").hidden = true; $("editForm").hidden = false; $("msg").textContent = "";
+  } catch (e) { sessionStorage.removeItem("ghToken"); $("msg").textContent = e.message; }
+}
+
+$("loginForm").onsubmit = e => { e.preventDefault(); sessionStorage.setItem("ghToken", $("token").value.trim()); $("token").value = ""; enter(); };
+$("editForm").onsubmit = async e => {
+  e.preventDefault();
+  const next = Object.fromEntries(new FormData(e.target));
+  $("save").disabled = true; $("msg").textContent = "Đang lưu…";
+  try {
+    const old = await api("/contents/site.json?ref=main");
+    const body = { message: "Cập nhật thông tin trang", content: toB64(JSON.stringify(next, null, 2)), branch: "main" };
+    if (old.ok) body.sha = (await old.json()).sha;
+    const r = await api("/contents/site.json", { method: "PUT", body: JSON.stringify(body) });
+    if (!r.ok) throw new Error("Không lưu được. Kiểm tra quyền của mã truy cập.");
+    info = next; apply();
+    $("msg").textContent = "Đã lưu. Người xem sẽ thấy thay đổi sau khoảng 1–3 phút.";
+  } catch (err) { $("msg").textContent = err.message; }
+  $("save").disabled = false;
 };
-let currentFilter="all", editingId=null;
-const grid=document.getElementById("projectGrid");
-const labels={Residential:"Nhà ở",Commercial:"Thương mại",Exhibition:"Trưng bày",Concept:"Ý tưởng"};
-function saveProjects(){try{localStorage.setItem("hoangPortfolioProjects",JSON.stringify(projects));}catch(e){alert("Dung lượng lưu trữ đã đầy. Hãy giảm kích thước ảnh rồi tải lại.");}}
-function saveContact(){localStorage.setItem("hoangPortfolioContact",JSON.stringify(contact));}
-function renderContact(){
- document.getElementById("contactHeading").innerHTML=contact.heading.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br>");
- document.getElementById("contactTagline").textContent=contact.tagline;
- const email=document.getElementById("contactEmail");email.textContent=contact.email||"Chưa cập nhật email";email.href=contact.email?"mailto:"+contact.email:"#";
- const social=document.getElementById("contactSocial");social.href=contact.social||"#";social.style.display=contact.social?"inline":"none";
-}
-function render(){
- grid.innerHTML="";
- const shown=projects.filter(p=>currentFilter==="all"||p.category===currentFilter);
- if(!shown.length){grid.innerHTML='<div class="empty">Chưa có dự án trong mục này.</div>';return;}
- shown.forEach(p=>{
-  const card=document.createElement("article");card.className="project";
-  const thumb=document.createElement("div");thumb.className="thumb";
-  if(p.images&&p.images.length){const img=document.createElement("img");img.src=p.images[0];img.alt=p.title;thumb.appendChild(img);}
-  else{const ph=document.createElement("div");ph.className="placeholder";ph.textContent="Thêm hình ảnh dự án";thumb.appendChild(ph);}
-  const info=document.createElement("div");info.className="project-info";
-  const meta=document.createElement("div");meta.className="meta";meta.textContent=labels[p.category]||p.category;
-  const h=document.createElement("h3");h.textContent=p.title;
-  const d=document.createElement("p");d.className="desc";d.textContent=p.desc||"";
-  info.append(meta,h,d);card.append(thumb,info);
-  card.addEventListener("click",()=>{const imgs=p.images&&p.images.length?`\\n\\nSố hình ảnh: ${p.images.length}`:"\\n\\nChưa có hình ảnh.";alert(p.title+"\\n"+(labels[p.category]||p.category)+"\\n\\n"+(p.desc||"") + imgs);});
-  grid.appendChild(card);
- });
-}
-function renderAdminList(){
- const list=document.getElementById("adminProjectList");list.innerHTML="";
- if(!projects.length){list.innerHTML='<p style="color:#aaa197;font-size:12px">Chưa có dự án nào.</p>';return;}
- projects.forEach(p=>{
-  const row=document.createElement("div");row.className="admin-row";
-  const details=document.createElement("div");const title=document.createElement("strong");title.textContent=p.title;
-  const sub=document.createElement("small");sub.textContent=(labels[p.category]||p.category)+" · "+((p.images||[]).length)+" ảnh";
-  details.append(title,sub);
-  const actions=document.createElement("div");actions.className="admin-actions";
-  const edit=document.createElement("button");edit.className="mini-btn";edit.textContent="Sửa";edit.onclick=()=>openProjectEditor(p.id);
-  const del=document.createElement("button");del.className="mini-btn delete";del.textContent="Xoá";del.onclick=()=>{if(confirm('Bạn có chắc muốn xoá dự án "'+p.title+'"?')){projects=projects.filter(x=>x.id!==p.id);saveProjects();render();renderAdminList();}};
-  actions.append(edit,del);row.append(details,actions);list.append(row);
- });
-}
-const adminBg=document.getElementById("adminBg"), projectBg=document.getElementById("projectBg");
-function openAdmin(){
- document.getElementById("cHeading").value=contact.heading.replace(/<br\s*\/?>/gi,"\n");
- document.getElementById("cTagline").value=contact.tagline;
- document.getElementById("cEmail").value=contact.email;
- document.getElementById("cSocial").value=contact.social;
- renderAdminList();adminBg.classList.add("show");
-}
-function openProjectEditor(id=null){
- editingId=id;
- const p=id===null?null:projects.find(x=>x.id===id);
- document.getElementById("modalTitle").textContent=p?"Chỉnh sửa dự án":"Thêm dự án mới";
- document.getElementById("pTitle").value=p?.title||"";
- document.getElementById("pCategory").value=p?.category||"Residential";
- document.getElementById("pDesc").value=p?.desc||"";
- document.getElementById("pImage").value="";
- projectBg.classList.add("show");
-}
-document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");currentFilter=b.dataset.filter;render();}));
-document.getElementById("adminBtn").onclick=openAdmin;
-document.getElementById("closeAdmin").onclick=()=>adminBg.classList.remove("show");
-document.getElementById("newProjectBtn").onclick=()=>openProjectEditor();
-document.getElementById("cancelProject").onclick=()=>projectBg.classList.remove("show");
-[adminBg,projectBg].forEach(bg=>bg.addEventListener("click",e=>{if(e.target===bg)bg.classList.remove("show")}));
-document.getElementById("contactForm").addEventListener("submit",e=>{
- e.preventDefault();
- contact={heading:document.getElementById("cHeading").value.trim(),tagline:document.getElementById("cTagline").value.trim(),email:document.getElementById("cEmail").value.trim(),social:document.getElementById("cSocial").value.trim()};
- saveContact();renderContact();alert("Đã cập nhật thông tin liên hệ.");
-});
-document.getElementById("projectForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const files=[...document.getElementById("pImage").files];
- const images=files.length?await Promise.all(files.map(file=>new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)}))):null;
- const data={title:document.getElementById("pTitle").value.trim(),category:document.getElementById("pCategory").value,desc:document.getElementById("pDesc").value.trim()};
- if(editingId!==null){
-  const index=projects.findIndex(p=>p.id===editingId);
-  if(index>=0)projects[index]={...projects[index],...data,images:images||projects[index].images||[]};
- }else{
-  projects.unshift({id:Date.now(),...data,images:images||[]});
- }
- saveProjects();render();renderAdminList();e.target.reset();projectBg.classList.remove("show");
-});
-renderContact();render();
+$("logout").onclick = () => { sessionStorage.removeItem("ghToken"); $("editForm").hidden = true; $("loginForm").hidden = false; $("msg").textContent = ""; };
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => $("admin").close());
+$("adminBtn").onclick = () => { $("admin").showModal(); if (sessionStorage.getItem("ghToken")) enter(); };
+const checkAdmin = () => { $("adminBtn").hidden = location.hash !== "#admin"; };
+addEventListener("hashchange", checkAdmin); checkAdmin();
 </script>
 </body></html>
