@@ -31,6 +31,19 @@ dialog h3{font:28px var(--serif);font-weight:400;margin:14px 0 4px}
 #adminBtn{position:fixed;right:18px;bottom:18px;z-index:5}
 #admin{width:min(600px,96vw)}
 [hidden]{display:none!important}
+#view{width:100vw;height:100vh;height:100dvh;max-width:100vw;max-height:100dvh;margin:0;padding:16px;border:0;background:#0f0e0c;overflow:hidden}
+#view[open]{display:flex;flex-direction:column;gap:10px}
+.v-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.v-head h3{margin:0 0 4px;font-size:22px}
+.v-stage{flex:1;min-height:0;position:relative;touch-action:pan-y pinch-zoom}
+.v-stage #big{width:100%;height:100%;max-height:none;object-fit:contain}
+.v-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#000a;color:var(--text);font-size:26px;line-height:1;cursor:pointer}
+#prev{left:0}#next{right:0}
+#view #vDesc{margin:0;text-align:center;max-height:4.8em;overflow:auto;white-space:pre-line}
+.v-strip{display:flex;gap:8px;overflow-x:auto;justify-content:safe center;flex-shrink:0;padding:4px}
+.v-strip button{flex:0 0 76px;height:56px;padding:0;border:2px solid transparent;background:none;opacity:.5;cursor:pointer}
+.v-strip button[aria-current=true]{border-color:var(--accent);opacity:1}
+.v-strip img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body>
@@ -62,9 +75,10 @@ dialog h3{font:28px var(--serif);font-weight:400;margin:14px 0 4px}
 </main>
 <footer class="wrap footer"><span data-k="footer">© 2026 HOANG — INTERIOR DESIGN</span><span>DESIGNED WITH INTENTION.</span></footer>
 <dialog id="view">
-  <img id="big" alt="">
-  <h3 id="vTitle"></h3><div class="meta" id="vMeta"></div><p class="desc" id="vDesc"></p>
-  <div class="viewer-actions"><button class="btn outline" id="prev">← Ảnh trước</button><button class="btn outline" id="next">Ảnh sau →</button><button class="btn" id="close">Đóng</button></div>
+  <div class="v-head"><div><h3 id="vTitle"></h3><div class="meta" id="vMeta"></div></div><button class="btn outline" id="close">Đóng ✕</button></div>
+  <div class="v-stage" id="stage"><button class="v-nav" id="prev" aria-label="Ảnh trước">‹</button><img id="big" alt=""><button class="v-nav" id="next" aria-label="Ảnh sau">›</button></div>
+  <p class="desc" id="vDesc"></p>
+  <div class="v-strip" id="strip"></div>
 </dialog>
 <button class="btn" id="adminBtn" hidden>⚙ Quản trị</button>
 <dialog id="admin">
@@ -133,18 +147,30 @@ function show(i) {
   $("big").src = url(current.images[index]);
   $("big").alt = current.title;
   $("vMeta").textContent = current.category + " · Ảnh " + (index + 1) + "/" + n;
+  [...$("strip").children].forEach((b, k) => { b.setAttribute("aria-current", k === index); if (k === index) b.scrollIntoView({ block: "nearest", inline: "nearest" }); });
 }
 function open(p) {
   current = p;
   $("vTitle").textContent = p.title;
   $("vDesc").textContent = p.desc;
   $("prev").hidden = $("next").hidden = p.images.length < 2;
-  show(0);
+  $("strip").replaceChildren(...(p.images.length < 2 ? [] : p.images.map((path, k) => {
+    const b = el("button"), img = el("img");
+    b.setAttribute("aria-label", "Ảnh " + (k + 1));
+    img.src = url(path); img.alt = ""; img.loading = "lazy";
+    b.append(img); b.onclick = () => show(k);
+    return b;
+  })));
   $("view").showModal();
+  show(0);
 }
 $("prev").onclick = () => show(index - 1);
 $("next").onclick = () => show(index + 1);
 $("close").onclick = () => $("view").close();
+let startX = null;
+$("stage").onpointerdown = e => { startX = e.isPrimary && !e.target.closest("button") ? e.clientX : null; };
+$("stage").onpointerup = e => { const d = startX === null ? 0 : e.clientX - startX; startX = null; if (Math.abs(d) > 50 && current.images.length > 1) show(index + (d < 0 ? 1 : -1)); };
+$("big").draggable = false;
 $("view").onkeydown = e => { if (e.key === "ArrowLeft") show(index - 1); if (e.key === "ArrowRight") show(index + 1); };
 
 // Cấu trúc: images/Hạng mục/Tên dự án/ảnh.jpg (kèm mota.txt nếu muốn)
