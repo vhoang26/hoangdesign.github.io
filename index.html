@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171512">
+<title>HOANG — Interior Design Portfolio</title>
+<style>
+:root{--bg:#171512;--panel:#211e19;--text:#f2eee7;--muted:#aaa197;--line:#3b352d;--accent:#b87955;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}
+.wrap{width:min(1180px,calc(100% - 48px));margin:auto}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-family:var(--serif);font-size:23px;letter-spacing:3px}.brand small{display:block;font:9px Arial;letter-spacing:3px;color:var(--muted);margin-top:4px}.nav{display:flex;gap:30px;font-size:12px;letter-spacing:1.3px;text-transform:uppercase;color:#d0c8bd}.nav a:hover{color:var(--accent)}
+.hero{padding:95px 0 80px;display:grid;grid-template-columns:1.15fr .85fr;gap:55px;align-items:center}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:3px;text-transform:uppercase}.hero h1{font:clamp(48px,7vw,88px)/.98 var(--serif);font-weight:400;margin:22px 0}.hero h1 em{color:#c18b6c;font-weight:400}.hero p{max-width:510px;color:var(--muted);line-height:1.9;font-size:14px}.hero-actions{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 21px;border:1px solid var(--accent);background:var(--accent);color:#171512;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}.btn.outline{background:transparent;color:var(--text);border-color:var(--line)}.hero-art{min-height:390px;position:relative;background:linear-gradient(145deg,#6d5847,#302920 55%,#171512);overflow:hidden}.hero-art:before{content:"";position:absolute;width:65%;height:78%;left:17%;top:11%;border:1px solid #c7a78c66;background:linear-gradient(135deg,#b69a7c33,#17151222);transform:skewY(-7deg)}.hero-art:after{content:"";position:absolute;width:45%;height:58%;right:8%;bottom:0;background:linear-gradient(90deg,#1d1915,#78604b);clip-path:polygon(0 12%,100% 0,100% 100%,0 100%)}.art-caption{position:absolute;z-index:2;left:25px;bottom:24px;font:italic 20px var(--serif);color:#eee0d1}
+.section{padding:65px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:30px}.section h2{font:42px var(--serif);font-weight:400;margin:12px 0 0}.section-intro{color:var(--muted);font-size:13px;line-height:1.7;max-width:400px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}.filter{background:none;border:1px solid var(--line);color:var(--muted);padding:9px 14px;font-size:11px;cursor:pointer}.filter.active,.filter:hover{border-color:var(--accent);color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.project{background:var(--panel);cursor:pointer;transition:transform .25s;min-width:0}.project:hover{transform:translateY(-5px)}.thumb{height:245px;background:#302920;overflow:hidden;position:relative}.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.project:hover img{transform:scale(1.04)}.placeholder{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:#c1a58c;font:italic 22px var(--serif);padding:20px;background:linear-gradient(135deg,#4b3c30,#211d18)}.project-info{padding:18px}.project-info h3{font:23px var(--serif);font-weight:400;margin:0 0 7px}.meta{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent)}.desc{font-size:12px;line-height:1.7;color:var(--muted);margin:10px 0 0}
+.about{border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:.8fr 1.2fr;gap:65px;padding:70px 0}.about h2{font:42px var(--serif);font-weight:400;margin:12px 0}.about p{color:var(--muted);font-size:14px;line-height:1.9;margin:0}.skills{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.skills span{border:1px solid var(--line);padding:9px 12px;font-size:10px;color:#d5c8ba;letter-spacing:.8px}
+.contact{padding:75px 0;text-align:center}.contact h2{font:clamp(36px,5vw,58px) var(--serif);font-weight:400;margin:15px 0}.contact p{color:var(--muted);font-size:13px;line-height:1.8}.contact a{color:#d39a77}.footer{border-top:1px solid var(--line);padding:22px 0;color:#82796e;font-size:10px;letter-spacing:1px;display:flex;justify-content:space-between}
+.admin{position:fixed;right:18px;bottom:18px;z-index:10;border:1px solid #8e654d;background:#2a211b;color:#f1e8dd;padding:13px 17px;font-size:11px;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 30px #0006}.modal-bg{position:fixed;inset:0;background:#000b;z-index:20;display:none;align-items:center;justify-content:center;padding:20px}.modal-bg.show{display:flex}.modal{background:#211e19;border:1px solid var(--line);padding:28px;width:min(560px,100%);max-height:90vh;overflow:auto}.modal h3{font:30px var(--serif);font-weight:400;margin:0 0 20px}.field{display:block;margin:14px 0;color:var(--muted);font-size:11px;letter-spacing:1px}.field input,.field textarea,.field select{display:block;width:100%;margin-top:7px;padding:12px;background:#171512;border:1px solid var(--line);color:var(--text);outline:none}.field textarea{min-height:80px;resize:vertical}.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}.empty{text-align:center;padding:45px 15px;color:var(--muted);border:1px dashed var(--line);grid-column:1/-1;font-size:13px}
+.admin-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.admin-row strong{display:block;font:18px var(--serif);font-weight:400}.admin-row small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.admin-actions{display:flex;gap:7px;flex-shrink:0}.mini-btn{border:1px solid var(--line);background:transparent;color:var(--text);padding:8px 10px;font-size:10px;cursor:pointer}.mini-btn:hover{border-color:var(--accent)}.mini-btn.delete{color:#e2a18f}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:65px 0}.hero-art{min-height:280px}.grid{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr;gap:25px}.nav{gap:14px;font-size:10px}}
+@media(max-width:540px){.wrap{width:min(100% - 30px,1180px)}.topbar{height:auto;padding:18px 0;align-items:flex-start}.nav{gap:10px;flex-wrap:wrap;justify-content:flex-end;max-width:190px}.nav a{font-size:9px}.hero{padding:55px 0}.grid{grid-template-columns:1fr}.thumb{height:230px}.section-head{display:block}.section-intro{margin-top:15px}.footer{display:block;line-height:2}}
+</style>
+</head>
+<body>
+<header class="wrap topbar">
+  <a class="brand" href="#">HOANG<small>INTERIOR DESIGN PORTFOLIO</small></a>
+  <nav class="nav"><a href="#projects">Dự án</a><a href="#about">Giới thiệu</a><a href="#contact">Liên hệ</a></nav>
+</header>
+<main>
+<section class="wrap hero">
+  <div>
+    <div class="eyebrow">Interior designer · Hanoi, Vietnam</div>
+    <h1>Không gian<br>kể <em>câu chuyện</em><br>của riêng bạn.</h1>
+    <p>Portfolio tổng hợp các dự án thiết kế nội thất, ý tưởng không gian và quá trình sáng tạo. Mỗi công trình là sự kết hợp giữa công năng, thẩm mỹ và dấu ấn cá nhân.</p>
+    <div class="hero-actions"><a class="btn" href="#projects">Khám phá dự án</a><a class="btn outline" href="#contact">Liên hệ hợp tác</a></div>
+  </div>
+  <div class="hero-art"><div class="art-caption">Form · Material · Light</div></div>
+</section>
+<section class="wrap section" id="projects">
+  <div class="section-head"><div><div class="eyebrow">Selected works</div><h2>Dự án thiết kế</h2></div><p class="section-intro">Một số sản phẩm và đồ án tiêu biểu. Chọn từng dự án để xem thông tin chi tiết.</p></div>
+  <div class="filters" id="filters">
+    <button class="filter active" data-filter="all">Tất cả</button><button class="filter" data-filter="Residential">Nhà ở</button><button class="filter" data-filter="Commercial">Thương mại</button><button class="filter" data-filter="Exhibition">Trưng bày</button><button class="filter" data-filter="Concept">Ý tưởng</button>
+  </div>
+  <div class="grid" id="projectGrid"></div>
+</section>
+<section class="wrap about" id="about">
+  <div><div class="eyebrow">A little about me</div><h2>Tư duy thiết kế<br>từ trải nghiệm.</h2></div>
+  <div><p>Tôi theo đuổi ngôn ngữ thiết kế cân bằng giữa công năng, vật liệu và cảm xúc. Quan tâm đến cách ánh sáng, tỷ lệ và chi tiết kiến trúc tạo nên trải nghiệm của người sử dụng. Phần nội dung này có thể chỉnh sửa để giới thiệu bản thân, định hướng thiết kế và kinh nghiệm làm việc.</p><div class="skills"><span>SPACE PLANNING</span><span>3D VISUALIZATION</span><span>CONCEPT DESIGN</span><span>TECHNICAL DRAWING</span><span>3DS MAX</span><span>SKETCHUP</span><span>AUTOCAD</span></div></div>
+</section>
+<section class="contact" id="contact"><div class="eyebrow">Get in touch</div><h2 id="contactHeading">Cùng tạo nên một<br>không gian đáng nhớ.</h2><p id="contactTagline">Hợp tác dự án · Trao đổi công việc · Kết nối sáng tạo</p><p><a id="contactEmail" href="mailto:your.email@example.com">your.email@example.com</a> &nbsp;·&nbsp; <a id="contactSocial" href="#" target="_blank" rel="noopener">Behance / Instagram</a></p></section>
+</main>
+<footer class="wrap footer"><span>© 2026 HOANG — INTERIOR DESIGN</span><span>DESIGNED WITH INTENTION.</span></footer>
+<button class="admin" id="adminBtn">⚙ QUẢN TRỊ WEBSITE</button>
+<div class="modal-bg" id="adminBg"><div class="modal">
+  <h3>Quản trị Portfolio</h3>
+  <p style="color:#aaa197;font-size:12px;line-height:1.7;margin-top:-8px">Chỉnh sửa thông tin liên hệ và quản lý các dự án đang hiển thị.</p>
+  <form id="contactForm">
+    <div class="eyebrow" style="margin-top:22px">Thông tin liên hệ</div>
+    <label class="field">Tiêu đề liên hệ<textarea id="cHeading"></textarea></label>
+    <label class="field">Lời nhắn / mô tả<input id="cTagline"></label>
+    <label class="field">Email<input id="cEmail" type="email" placeholder="email@example.com"></label>
+    <label class="field">Liên kết Behance / Instagram<input id="cSocial" type="url" placeholder="https://..."></label>
+    <div class="modal-actions"><button class="btn" type="submit">Lưu thông tin liên hệ</button></div>
+  </form>
+  <div class="eyebrow" style="margin-top:30px">Danh sách dự án</div>
+  <div id="adminProjectList" style="margin-top:12px"></div>
+  <div class="modal-actions"><button type="button" class="btn outline" id="closeAdmin">Đóng</button><button type="button" class="btn" id="newProjectBtn">＋ Thêm dự án</button></div>
+</div></div>
+<div class="modal-bg" id="projectBg"><div class="modal">
+  <h3 id="modalTitle">Thêm dự án mới</h3>
+  <form id="projectForm">
+    <label class="field">Tên dự án<input id="pTitle" required placeholder="Ví dụ: Căn hộ The Matrix One"></label>
+    <label class="field">Phân loại<select id="pCategory"><option value="Residential">Nhà ở</option><option value="Commercial">Thương mại</option><option value="Exhibition">Trưng bày</option><option value="Concept">Ý tưởng</option></select></label>
+    <label class="field">Mô tả ngắn<textarea id="pDesc" placeholder="Phong cách, diện tích, ý tưởng chủ đạo..."></textarea></label>
+    <label class="field">Ảnh dự án<input id="pImage" type="file" accept="image/*" multiple></label>
+    <div style="font-size:11px;color:#93887c;line-height:1.6">Chọn một hoặc nhiều ảnh. Nếu đang sửa dự án và không chọn ảnh mới, ảnh cũ sẽ được giữ nguyên. Dữ liệu lưu trong trình duyệt trên thiết bị này.</div>
+    <div class="modal-actions"><button type="button" class="btn outline" id="cancelProject">Huỷ</button><button class="btn" type="submit">Lưu dự án</button></div>
+  </form>
+</div></div>
+<script>
+const starter = [
+ {id:1,title:"Residential Interior",category:"Residential",desc:"Không gian sống hiện đại, chú trọng vật liệu tự nhiên và ánh sáng.",images:[]},
+ {id:2,title:"Material Exhibition Space",category:"Exhibition",desc:"Không gian trưng bày vật liệu với ngôn ngữ tạo hình đương đại.",images:[]},
+ {id:3,title:"Vietnamese-inspired Office",category:"Commercial",desc:"Ý tưởng nội thất kết hợp tinh thần văn hoá Việt và đường nét hiện đại.",images:[]}
+];
+let projects = JSON.parse(localStorage.getItem("hoangPortfolioProjects") || "null") || starter;
+let contact = JSON.parse(localStorage.getItem("hoangPortfolioContact") || "null") || {
+ heading:"Cùng tạo nên một\\nkhông gian đáng nhớ.",
+ tagline:"Hợp tác dự án · Trao đổi công việc · Kết nối sáng tạo",
+ email:"your.email@example.com", social:""
+};
+let currentFilter="all", editingId=null;
+const grid=document.getElementById("projectGrid");
+const labels={Residential:"Nhà ở",Commercial:"Thương mại",Exhibition:"Trưng bày",Concept:"Ý tưởng"};
+function saveProjects(){try{localStorage.setItem("hoangPortfolioProjects",JSON.stringify(projects));}catch(e){alert("Dung lượng lưu trữ đã đầy. Hãy giảm kích thước ảnh rồi tải lại.");}}
+function saveContact(){localStorage.setItem("hoangPortfolioContact",JSON.stringify(contact));}
+function renderContact(){
+ document.getElementById("contactHeading").innerHTML=contact.heading.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br>");
+ document.getElementById("contactTagline").textContent=contact.tagline;
+ const email=document.getElementById("contactEmail");email.textContent=contact.email||"Chưa cập nhật email";email.href=contact.email?"mailto:"+contact.email:"#";
+ const social=document.getElementById("contactSocial");social.href=contact.social||"#";social.style.display=contact.social?"inline":"none";
+}
+function render(){
+ grid.innerHTML="";
+ const shown=projects.filter(p=>currentFilter==="all"||p.category===currentFilter);
+ if(!shown.length){grid.innerHTML='<div class="empty">Chưa có dự án trong mục này.</div>';return;}
+ shown.forEach(p=>{
+  const card=document.createElement("article");card.className="project";
+  const thumb=document.createElement("div");thumb.className="thumb";
+  if(p.images&&p.images.length){const img=document.createElement("img");img.src=p.images[0];img.alt=p.title;thumb.appendChild(img);}
+  else{const ph=document.createElement("div");ph.className="placeholder";ph.textContent="Thêm hình ảnh dự án";thumb.appendChild(ph);}
+  const info=document.createElement("div");info.className="project-info";
+  const meta=document.createElement("div");meta.className="meta";meta.textContent=labels[p.category]||p.category;
+  const h=document.createElement("h3");h.textContent=p.title;
+  const d=document.createElement("p");d.className="desc";d.textContent=p.desc||"";
+  info.append(meta,h,d);card.append(thumb,info);
+  card.addEventListener("click",()=>{const imgs=p.images&&p.images.length?`\\n\\nSố hình ảnh: ${p.images.length}`:"\\n\\nChưa có hình ảnh.";alert(p.title+"\\n"+(labels[p.category]||p.category)+"\\n\\n"+(p.desc||"") + imgs);});
+  grid.appendChild(card);
+ });
+}
+function renderAdminList(){
+ const list=document.getElementById("adminProjectList");list.innerHTML="";
+ if(!projects.length){list.innerHTML='<p style="color:#aaa197;font-size:12px">Chưa có dự án nào.</p>';return;}
+ projects.forEach(p=>{
+  const row=document.createElement("div");row.className="admin-row";
+  const details=document.createElement("div");const title=document.createElement("strong");title.textContent=p.title;
+  const sub=document.createElement("small");sub.textContent=(labels[p.category]||p.category)+" · "+((p.images||[]).length)+" ảnh";
+  details.append(title,sub);
+  const actions=document.createElement("div");actions.className="admin-actions";
+  const edit=document.createElement("button");edit.className="mini-btn";edit.textContent="Sửa";edit.onclick=()=>openProjectEditor(p.id);
+  const del=document.createElement("button");del.className="mini-btn delete";del.textContent="Xoá";del.onclick=()=>{if(confirm('Bạn có chắc muốn xoá dự án "'+p.title+'"?')){projects=projects.filter(x=>x.id!==p.id);saveProjects();render();renderAdminList();}};
+  actions.append(edit,del);row.append(details,actions);list.append(row);
+ });
+}
+const adminBg=document.getElementById("adminBg"), projectBg=document.getElementById("projectBg");
+function openAdmin(){
+ document.getElementById("cHeading").value=contact.heading.replace(/<br\s*\/?>/gi,"\n");
+ document.getElementById("cTagline").value=contact.tagline;
+ document.getElementById("cEmail").value=contact.email;
+ document.getElementById("cSocial").value=contact.social;
+ renderAdminList();adminBg.classList.add("show");
+}
+function openProjectEditor(id=null){
+ editingId=id;
+ const p=id===null?null:projects.find(x=>x.id===id);
+ document.getElementById("modalTitle").textContent=p?"Chỉnh sửa dự án":"Thêm dự án mới";
+ document.getElementById("pTitle").value=p?.title||"";
+ document.getElementById("pCategory").value=p?.category||"Residential";
+ document.getElementById("pDesc").value=p?.desc||"";
+ document.getElementById("pImage").value="";
+ projectBg.classList.add("show");
+}
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");currentFilter=b.dataset.filter;render();}));
+document.getElementById("adminBtn").onclick=openAdmin;
+document.getElementById("closeAdmin").onclick=()=>adminBg.classList.remove("show");
+document.getElementById("newProjectBtn").onclick=()=>openProjectEditor();
+document.getElementById("cancelProject").onclick=()=>projectBg.classList.remove("show");
+[adminBg,projectBg].forEach(bg=>bg.addEventListener("click",e=>{if(e.target===bg)bg.classList.remove("show")}));
+document.getElementById("contactForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ contact={heading:document.getElementById("cHeading").value.trim(),tagline:document.getElementById("cTagline").value.trim(),email:document.getElementById("cEmail").value.trim(),social:document.getElementById("cSocial").value.trim()};
+ saveContact();renderContact();alert("Đã cập nhật thông tin liên hệ.");
+});
+document.getElementById("projectForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const files=[...document.getElementById("pImage").files];
+ const images=files.length?await Promise.all(files.map(file=>new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)}))):null;
+ const data={title:document.getElementById("pTitle").value.trim(),category:document.getElementById("pCategory").value,desc:document.getElementById("pDesc").value.trim()};
+ if(editingId!==null){
+  const index=projects.findIndex(p=>p.id===editingId);
+  if(index>=0)projects[index]={...projects[index],...data,images:images||projects[index].images||[]};
+ }else{
+  projects.unshift({id:Date.now(),...data,images:images||[]});
+ }
+ saveProjects();render();renderAdminList();e.target.reset();projectBg.classList.remove("show");
+});
+renderContact();render();
+</script>
+</body></html>
