@@ -44,6 +44,11 @@ dialog h3{font:28px var(--serif);font-weight:400;margin:14px 0 4px}
 .v-strip button{flex:0 0 76px;height:56px;padding:0;border:2px solid transparent;background:none;opacity:.5;cursor:pointer}
 .v-strip button[aria-current=true]{border-color:var(--accent);opacity:1}
 .v-strip img{width:100%;height:100%;object-fit:cover;display:block}
+#mList{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+#mList img{width:100%;height:100px;object-fit:cover;display:block;border:2px solid var(--line)}
+#mList .is-cover img{border-color:var(--accent)}
+#mList .acts{display:flex;gap:6px;margin-top:6px}
+#mList .mini-btn{flex:1}
 </style>
 </head>
 <body>
@@ -88,8 +93,15 @@ dialog h3{font:28px var(--serif);font-weight:400;margin:14px 0 4px}
     <p class="desc">Mã chỉ được gửi tới api.github.com và bị xóa khi bạn đóng tab.</p>
     <div class="viewer-actions"><button type="button" class="btn outline" data-close>Đóng</button><button class="btn">Đăng nhập</button></div>
   </form>
+  <div id="manage" hidden>
+    <div class="eyebrow">Quản lý ảnh từng dự án</div>
+    <label class="field">Chọn dự án<select id="mProject"></select></label>
+    <div id="mList"></div>
+    <div class="viewer-actions" id="mActions"><button type="button" class="btn outline" id="mDelete">Xóa cả dự án</button><button type="button" class="btn" id="mAdd">＋ Thêm ảnh vào dự án này</button></div>
+    <p class="desc" id="mMsg" role="status"></p>
+  </div>
   <form id="uploadForm" hidden>
-    <div class="eyebrow">Thêm ảnh dự án</div>
+    <div class="eyebrow" style="margin-top:28px">Thêm ảnh / tạo dự án mới</div>
     <label class="field">Hạng mục<select id="uCat"><option>Nhà ở</option><option>Thương mại</option><option>Trưng bày</option><option>Ý tưởng</option></select></label>
     <label class="field">Tên dự án (chọn tên cũ để thêm ảnh vào dự án đó)<input id="uName" list="uList" maxlength="80" required></label>
     <datalist id="uList"></datalist>
@@ -175,29 +187,44 @@ $("view").onkeydown = e => { if (e.key === "ArrowLeft") show(index - 1); if (e.k
 
 // Cấu trúc: images/Hạng mục/Tên dự án/ảnh.jpg (kèm mota.txt nếu muốn)
 async function load() {
-  const r = await fetch("https://api.github.com/repos/" + REPO + "/git/trees/main?recursive=1");
+  const api0 = "https://api.github.com/repos/" + REPO + "/git/trees/main?recursive=1";
+  const token = sessionStorage.getItem("ghToken");
+  let r = await fetch(api0, token ? { cache: "no-store", headers: { Authorization: "Bearer " + token } } : {});
+  if (!r.ok && token) r = await fetch(api0);
   if (!r.ok) throw new Error(r.status);
   const files = (await r.json()).tree.filter(f => f.type === "blob" && f.path.startsWith("images/"));
   files.sort((a, b) => a.path.localeCompare(b.path, "vi", { numeric: true }));
-  const map = new Map(), notes = new Map();
+  const map = new Map(), notes = new Map(), covers = new Map();
   for (const { path } of files) {
     const parts = path.split("/").slice(1);
     const file = parts.pop();
     const category = (parts[0] || "Khác").normalize("NFC");
-    const name = parts.slice(1).join(" / ") || (/mota\.txt$/i.test(file) ? "" : file.replace(/\.[^.]+$/, ""));
+    const isText = /^(mota|bia)\.txt$/i.test(file);
+    const name = (parts.slice(1).join(" / ") || (isText ? "" : file.replace(/\.[^.]+$/, ""))).normalize("NFC");
     const key = category + "|" + name;
-    if (/^mota\.txt$/i.test(file)) { notes.set(key, path); continue; }
+    if (isText) { (/^mota/i.test(file) ? notes : covers).set(key, path); continue; }
     if (!/\.(jpe?g|png|webp|gif)$/i.test(file)) continue;
-    if (!map.has(key)) map.set(key, { key, category, title: name.normalize("NFC"), desc: "", images: [] });
+    if (!map.has(key)) map.set(key, { key, category, title: name, desc: "", images: [] });
     map.get(key).images.push(path);
   }
-  projects = [...map.values()];
-  $("status").textContent = "";
-  render();
-  await Promise.all(projects.filter(p => notes.has(p.key)).map(async p => {
-    const t = await fetch(url(notes.get(p.key)));
-    if (t.ok) p.desc = (await t.text()).trim();
+  const next = [...map.values()];
+  const readText = async path => {
+    if (token) { const f = await api("/contents/" + url(path) + "?ref=main"); return f.ok ? fromB64((await f.json()).content).trim() : ""; }
+    const f = await fetch(url(path));
+    return f.ok ? (await f.text()).trim() : "";
+  };
+  await Promise.all(next.map(async p => {
+    p.note = notes.get(p.key);
+    p.coverFile = covers.get(p.key);
+    if (p.note) p.desc = await readText(p.note).catch(() => "");
+    if (p.coverFile) {
+      const chosen = await readText(p.coverFile).catch(() => "");
+      const i = p.images.findIndex(x => x.split("/").pop() === chosen);
+      if (i > 0) p.images.unshift(...p.images.splice(i, 1));
+    }
   }));
+  projects = next;
+  $("status").textContent = "";
   render();
 }
 render();
@@ -261,7 +288,7 @@ async function enter() {
       input.name = k; input.value = info[k]; if (rows > 1) input.rows = rows;
       l.append(input); return l;
     }));
-    $("loginForm").hidden = true; $("editForm").hidden = $("uploadForm").hidden = false; suggest(); $("msg").textContent = "";
+    $("loginForm").hidden = true; $("editForm").hidden = $("uploadForm").hidden = $("manage").hidden = false; suggest(); refresh(); $("msg").textContent = "";
   } catch (e) { sessionStorage.removeItem("ghToken"); $("msg").textContent = e.message; }
 }
 
@@ -281,7 +308,7 @@ $("editForm").onsubmit = async e => {
   } catch (err) { $("msg").textContent = err.message; }
   $("save").disabled = false;
 };
-$("logout").onclick = () => { sessionStorage.removeItem("ghToken"); $("editForm").hidden = $("uploadForm").hidden = true; $("loginForm").hidden = false; $("msg").textContent = ""; };
+$("logout").onclick = () => { sessionStorage.removeItem("ghToken"); $("editForm").hidden = $("uploadForm").hidden = $("manage").hidden = true; $("loginForm").hidden = false; $("msg").textContent = ""; };
 document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => $("admin").close());
 $("adminBtn").onclick = () => { $("admin").showModal(); if (sessionStorage.getItem("ghToken")) enter(); };
 const checkAdmin = () => { $("adminBtn").hidden = location.hash !== "#admin"; };
@@ -326,12 +353,85 @@ $("uploadForm").onsubmit = async e => {
       done++;
     }
     if (desc) await putFile(folder + "/mota.txt", toB64(desc));
-    e.target.reset(); suggest();
+    e.target.reset(); suggest(); await refresh();
     $("uMsg").textContent = "Đã tải " + done + " ảnh. Đợi 1–3 phút rồi tải lại trang để xem.";
   } catch (err) {
     $("uMsg").textContent = "Đã tải " + done + "/" + files.length + " ảnh. Lỗi: " + err.message;
   }
   $("uSave").disabled = false;
+};
+
+// ===== QUẢN LÝ ẢNH TỪNG DỰ ÁN =====
+let working = false;
+const picked = () => projects.find(p => p.key === $("mProject").value);
+const raw = path => "https://raw.githubusercontent.com/" + REPO + "/main/" + url(path);
+
+async function refresh(keep) {
+  const key = keep ?? $("mProject").value;
+  try { await load(); } catch (e) { $("mMsg").textContent = "Chưa đọc được danh sách ảnh (mã " + e.message + ")."; }
+  $("mProject").replaceChildren(...projects.map(p => { const o = el("option", "", p.category + " / " + p.title); o.value = p.key; return o; }));
+  if (projects.some(p => p.key === key)) $("mProject").value = key;
+  suggest(); list();
+}
+
+// Nút phải bấm 2 lần mới xóa
+function confirmTwice(button, action) {
+  const label = button.textContent;
+  let armed;
+  button.onclick = () => {
+    if (working) return;
+    if (armed) { clearTimeout(armed); armed = 0; button.textContent = label; action(); return; }
+    button.textContent = "Bấm lần nữa";
+    armed = setTimeout(() => { armed = 0; button.textContent = label; }, 4000);
+  };
+}
+
+function list() {
+  const p = picked();
+  $("mActions").hidden = !p;
+  if (!p) { $("mList").replaceChildren(el("p", "desc", "Chưa có dự án nào.")); return; }
+  $("mList").replaceChildren(...p.images.map((path, i) => {
+    const box = el("div", i === 0 ? "is-cover" : ""), img = el("img"), acts = el("div", "acts");
+    img.src = raw(path); img.alt = "Ảnh " + (i + 1);
+    const cover = el("button", "mini-btn", i === 0 ? "Ảnh bìa" : "Đặt bìa"), del = el("button", "mini-btn delete", "Xóa");
+    cover.type = del.type = "button";
+    cover.disabled = i === 0;
+    cover.onclick = () => run("Đang đổi ảnh bìa…", "Đã đổi ảnh bìa.", () => putFile(path.slice(0, path.lastIndexOf("/") + 1) + "bia.txt", toB64(path.split("/").pop())));
+    confirmTwice(del, () => run("Đang xóa ảnh…", "Đã xóa ảnh.", () => removeFiles(p.images.length === 1 ? [path, p.note, p.coverFile] : [path])));
+    // Ảnh lẻ nằm ngay trong thư mục hạng mục thì không đặt bìa được
+    cover.hidden = path.split("/").length < 4;
+    acts.append(cover, del); box.append(img, acts);
+    return box;
+  }));
+}
+
+async function removeFiles(paths) {
+  for (const path of paths.filter(Boolean)) {
+    const where = "/contents/" + url(path);
+    const old = await api(where + "?ref=main");
+    if (!old.ok) continue;
+    const r = await api(where, { method: "DELETE", body: JSON.stringify({ message: "Xóa " + path, sha: (await old.json()).sha, branch: "main" }) });
+    if (!r.ok) throw new Error("Không xóa được file.");
+  }
+}
+
+async function run(doing, done, action) {
+  if (working) return;
+  working = true; $("mMsg").textContent = doing;
+  let result = done + " Trang chính cập nhật sau 1–3 phút.";
+  try { await action(); } catch (e) { result = "Lỗi: " + e.message; }
+  await refresh();
+  working = false; $("mMsg").textContent = result;
+}
+
+$("mProject").onchange = () => { $("mMsg").textContent = ""; list(); };
+confirmTwice($("mDelete"), () => { const p = picked(); run("Đang xóa dự án…", "Đã xóa dự án.", () => removeFiles([...p.images, p.note, p.coverFile])); });
+$("mAdd").onclick = () => {
+  const p = picked();
+  $("uCat").value = p.category; suggest(); $("uName").value = p.title; $("uDesc").value = "";
+  $("uFiles").click();
+  $("uMsg").textContent = "Chọn ảnh xong thì bấm “Tải ảnh lên”.";
+  $("uSave").scrollIntoView({ block: "center" });
 };
 </script>
 </body></html>
