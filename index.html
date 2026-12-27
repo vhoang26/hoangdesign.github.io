@@ -49,6 +49,12 @@ dialog h3{font:28px var(--serif);font-weight:400;margin:14px 0 4px}
 #mList .is-cover img{border-color:var(--accent)}
 #mList .acts{display:flex;gap:6px;margin-top:6px}
 #mList .mini-btn{flex:1}
+.hero-art.has-slides{cursor:pointer;aspect-ratio:4/3;min-height:0}
+.hero-art.has-slides:before,.hero-art.has-slides:after{display:none}
+.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1);transition:opacity 1.2s ease,transform 6s ease-out}
+.slide.on{opacity:1;transform:scale(1.08)}
+.hero-art.has-slides .art-caption{left:0;right:0;bottom:0;padding:50px 25px 22px;background:linear-gradient(transparent,#000c)}
+@media(prefers-reduced-motion:reduce){.slide{transition:none}.slide.on{transform:none}}
 </style>
 </head>
 <body>
@@ -132,6 +138,7 @@ const url = path => path.split("/").map(encodeURIComponent).join("/");
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 
 function render() {
+  slides();
   const cats = [...new Set([...BASE, ...projects.map(p => p.category)])];
   $("filters").replaceChildren(...["", ...cats].map(c => {
     const b = el("button", "filter" + (c === filter ? " active" : ""), c || "Tất cả");
@@ -434,5 +441,34 @@ $("mAdd").onclick = () => {
   $("uMsg").textContent = "Chọn ảnh xong thì bấm “Tải ảnh lên”.";
   $("uSave").scrollIntoView({ block: "center" });
 };
+
+// ===== ẢNH BÌA CHUYỂN ĐỘNG Ở ĐẦU TRANG =====
+var slideKey, slideList, slideAt, slideTimer;
+function slides() {
+  const art = document.querySelector(".hero-art"), caption = art.querySelector(".art-caption");
+  const list = projects.filter(p => p.images.length);
+  const key = list.map(p => p.images[0] + p.title).join("|");
+  if (key === (slideKey || "")) { slideList = list; return; }
+  slideKey = key; slideList = list; slideAt = 0;
+  clearInterval(slideTimer);
+  art.querySelectorAll(".slide").forEach(x => x.remove());
+  art.classList.toggle("has-slides", list.length > 0);
+  if (!list.length) { caption.textContent = "Form · Material · Light"; return; }
+  const imgs = list.map(p => {
+    const img = document.createElement("img");
+    img.className = "slide"; img.alt = p.title; img.dataset.src = url(p.images[0]);
+    art.insertBefore(img, caption);
+    return img;
+  });
+  const go = n => {
+    slideAt = n % imgs.length;
+    [slideAt, (slideAt + 1) % imgs.length].forEach(k => { if (!imgs[k].src) imgs[k].src = imgs[k].dataset.src; });
+    imgs.forEach((img, k) => img.classList.toggle("on", k === slideAt));
+    caption.textContent = slideList[slideAt].title;
+  };
+  requestAnimationFrame(() => requestAnimationFrame(() => go(0)));
+  if (imgs.length > 1) slideTimer = setInterval(() => { if (!document.hidden) go(slideAt + 1); }, 4500);
+}
+document.querySelector(".hero-art").onclick = () => { if (slideList && slideList.length) open(slideList[slideAt]); };
 </script>
 </body></html>
