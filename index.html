@@ -76,7 +76,7 @@ dialog h3{font:28px var(--serif);font-weight:400;margin:14px 0 4px}
   <div><div class="eyebrow">A little about me</div><h2 data-k="aboutTitle">Tư duy thiết kế<br>từ trải nghiệm.</h2></div>
   <div><p data-k="aboutText">Tôi theo đuổi ngôn ngữ thiết kế cân bằng giữa công năng, vật liệu và cảm xúc. Quan tâm đến cách ánh sáng, tỷ lệ và chi tiết kiến trúc tạo nên trải nghiệm của người sử dụng.</p><div class="skills" data-k="skills"><span>SPACE PLANNING</span><span>3D VISUALIZATION</span><span>CONCEPT DESIGN</span><span>TECHNICAL DRAWING</span><span>3DS MAX</span><span>SKETCHUP</span><span>AUTOCAD</span></div></div>
 </section>
-<section class="contact" id="contact"><div class="eyebrow">Get in touch</div><h2 id="contactHeading">Cùng tạo nên một<br>không gian đáng nhớ.</h2><p id="contactTagline">Hợp tác dự án · Trao đổi công việc · Kết nối sáng tạo</p><p><a id="contactEmail" href="mailto:your.email@example.com">your.email@example.com</a> &nbsp;·&nbsp; <a id="contactSocial" href="#" target="_blank" rel="noopener">Behance / Instagram</a></p></section>
+<section class="contact" id="contact"><div class="eyebrow">Get in touch</div><h2 id="contactHeading">Cùng tạo nên một<br>không gian đáng nhớ.</h2><p id="contactTagline">Hợp tác dự án · Trao đổi công việc · Kết nối sáng tạo</p><p><a id="contactEmail" href="mailto:your.email@example.com">your.email@example.com</a><span id="phoneWrap" hidden> &nbsp;·&nbsp; <a id="contactPhone"></a></span> &nbsp;·&nbsp; <a id="contactSocial" href="#" target="_blank" rel="noopener">Behance / Instagram</a></p></section>
 </main>
 <footer class="wrap footer"><span data-k="footer">© 2026 HOANG — INTERIOR DESIGN</span><span>DESIGNED WITH INTENTION.</span></footer>
 <dialog id="view">
@@ -236,7 +236,7 @@ const FIELDS = [
   ["heroTitle","Tiêu đề lớn (đặt *chữ* giữa hai dấu sao để in nghiêng)",3], ["heroText","Lời giới thiệu đầu trang",4],
   ["aboutTitle","Tiêu đề phần Giới thiệu",2], ["aboutText","Nội dung Giới thiệu",6], ["skills","Kỹ năng (cách nhau bằng dấu phẩy)",2],
   ["contactHeading","Tiêu đề Liên hệ",2], ["contactTagline","Mô tả Liên hệ",1],
-  ["email","Email",1], ["social","Link Behance / Instagram (https://…)",1], ["footer","Chân trang",1]
+  ["email","Email",1], ["phone","Số điện thoại (để trống nếu không muốn hiện)",1], ["social","Link Behance / Instagram (https://…)",1], ["footer","Chân trang",1]
 ];
 const node = k => document.querySelector('[data-k="' + k + '"]');
 const read = e => { const c = e.cloneNode(true); c.querySelectorAll("br").forEach(b => b.replaceWith("\n")); c.querySelectorAll("em").forEach(m => m.replaceWith("*" + m.textContent + "*")); return c.textContent; };
@@ -247,7 +247,7 @@ node("contactTagline") || $("contactTagline").setAttribute("data-k", "contactTag
 let info = {};
 FIELDS.forEach(([k]) => {
   if (k === "email") info[k] = mail.textContent;
-  else if (k === "social") info[k] = "";
+  else if (k === "social" || k === "phone") info[k] = "";
   else if (k === "skills") info[k] = [...node(k).children].map(x => x.textContent).join(", ");
   else info[k] = read(node(k)).trim();
 });
@@ -256,6 +256,7 @@ function apply() {
   FIELDS.forEach(([k]) => {
     const v = String(info[k] ?? "");
     if (k === "email") { mail.textContent = v; mail.href = "mailto:" + v; }
+    else if (k === "phone") { $("contactPhone").textContent = v; $("contactPhone").href = "tel:" + v.replace(/[^\d+]/g, ""); $("phoneWrap").hidden = !v.trim(); }
     else if (k === "social") { const ok = v.startsWith("https://"); link.href = ok ? v : "#"; link.hidden = !ok; }
     else if (k === "skills") node(k).replaceChildren(...v.split(",").map(x => x.trim()).filter(Boolean).map(x => el("span", "", x)));
     else if (k === "heroTitle") node(k).replaceChildren(...v.split(/\*([^*]+)\*/).map((t, i) => i % 2 ? el("em", "", t) : document.createTextNode(t)));
